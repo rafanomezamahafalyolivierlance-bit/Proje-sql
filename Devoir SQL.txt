@@ -1,0 +1,118 @@
+﻿RAFANOMEZAMAHAFALY Olivier Lance Christin(121I25)
+DA2I L2.
+SQL:
+QCM:
+1)L'acronyme de SQL est :
+Str
+uctured Query Langage
+2)Le mot_clé SQL utiliser pour rechercher des données dans une base de données est :
+        •SELECT
+3)Le mot_clé SQL utiliser pour modifier des données dans une base de données est :
+        •MODIFY
+4) Le mot_clé SQL utiliser pour ajouter des nouvelles données dans une base de données est:
+       •INSERT
+5)Le mot_clé SQL utiliser pour supprimer des données dans une base de données est:
+       •DELETE
+6) Le mot_clé SQL utiliser pour trier des résultats d'une requête est :
+    •ORDER BY
+B_TRAVAUX PRATIQUE :
+CREATE DATABASE GESTION_JEUX;
+Show databases;
+Create table MEDALS(Id INTEGER PRIMARY KEY,City TEXT,Year INTEGER,Sport TEXT,Discipline TEXT,Event TEXT,Athete TEXT,Gender TEXT, Country_Code TEXT,Country TEXT,Event_Gender TEXT,Medal TEXT);
+2)On écrivons la requête SQL permettant d'extraire de cette base de données les informations suivantes:
+a_La liste sans doublons des noms de tous les athlètes français ayant obtenu une médailles d'or aux jeux olympiques 1984:
+
+SELECT DISTINCT Athlete
+FROM Medals
+WHERE Country = 'France'
+  AND Year = 1984
+  AND Medal = 'Gold';
+
+b_les noms de toutes les athlètes féminines ayant obtenu une médaille d'or et l'année d'obtention de cette médaille :
+
+SELECT Athlete, Year
+FROM Medals
+WHERE Gender = 'Women'
+  AND Event = 'Marathon'
+  AND Medal = 'Gold'
+ORDER BY Year ASC;
+
+c_La liste de tous les athlètes qui ont le même prénom et la nature de leur médaille et leur discipline :
+
+SELECT Athlete, Medal, Discipline
+FROM Medals
+WHERE Athlete LIKE '%Pierre%';
+
+d_Le champion de natation américain Michael Phelps a obtenu des médaille en 2004:
+
+SELECT Event
+FROM Medals
+WHERE Athlete = 'Michael Phelps'
+  AND Year = 2004
+  AND Sport = 'Swimming';
+
+e_Le nombre total de médaille d'or et d'argent obtenues par l'Australie en notation :
+SELECT COUNT(*) AS Total_Medailles
+FROM Medals
+WHERE Country = 'Australia'
+  Sport = 'Swimming'
+  AND Medal IN ('Gold', 'Silver');
+
+TP 2:Les prix nobel:
+CREATE TABLE nobel (
+    Year INT(3),
+    Category VARCHAR(50),
+    LaureateType VARCHAR(50),
+    FullName VARCHAR(100),
+    BirthCountry VARCHAR(100),
+    Sex VARCHAR(10),
+    DeathYear INT(3)
+);
+
+INSERT INTO nobel VALUES (2020, 'Physique', 'Individual', 'Roger Penrose', 'UK', 'Male', NULL);
+INSERT INTO nobel VALUES (2011, 'Paix', 'Organization', 'Comité international de la Croix Rouge', NULL, NULL, NULL);
+INSERT INTO nobel VALUES (1903, 'Physique', 'Individual', 'Marie Curie', 'Poland', 'Female', 1934);
+INSERT INTO nobel VALUES (2023, 'Physique', 'Individual', 'Anne L''Huillier', 'France', 'Female', NULL);
+INSERT INTO nobel VALUES (1944, 'Paix', 'Organization', 'Comité international de la Croix Rouge', NULL, NULL, NULL);
+INSERT INTO nobel VALUES (1911, 'Chimie', 'Individual', 'Marie Curie', 'Poland', 'Female', 1934);
+
+2_Les requêtes SQL permettant :
+a)les catégories dans lesquelles sont attribuées le prix Nobel :
+SELECT DISTINCT Category FROM nobel;
+
+b)Listons par ordre alphabétique les lauréats :
+
+SELECT DISTINCT FullName FROM nobel WHERE BirthCountry = 'France' ORDER BY FullName ASC;
+
+c) listons les années où le "Comité international de la Croix Rouge" a obtenu le prix :
+SELECT Year FROM nobel WHERE FullName = 'Comité international de la Croix Rouge';
+
+d)Le nombre de femmes ayant obtenu un prix Nobel:
+SELECT COUNT(*) FROM nobel WHERE Sex = 'Female';
+
+e) Listons les femmes françaises ayant obtenu un prix Nobel depuis 2005 ainsi que la catégorie de ce prix Nobel ;
+SELECT FullName, Category FROM nobel WHERE Sex = 'Female' AND BirthCountry = 'France' AND Year >= 2005;
+
+f) Lauréats toujours en vie, par âge décroissant (basé sur l'année de naissance si disponible) :
+SELECT FullName FROM nobel WHERE DeathYear IS NULL AND LaureateType = 'Individual' ORDER BY Year DESC;
+g) Lauréats dont le nom contient "Curie" :
+SELECT * FROM nobel WHERE FullName LIKE '%Curie%';
+3)
+Manipulation de l'enregistrement personnel :
+a) Créer un enregistrement à votre nom :
+INSERT INTO nobel (Year, Category, LaureateType, FullName, BirthCountry, Sex) VALUES (2024, 'Physique', 'Individual', 'Votre Nom', 'Madagascar', 'M');
+b) Modifier la catégorie pour "NSI" :
+UPDATE nobel SET Category = 'NSI' WHERE FullName = 'Votre Nom';
+c) Supprimer l'enregistrement :
+DELETE FROM nobel WHERE FullName = 'Votre Nom';
+
+TP3_LES JOUERS DE BASKET ÉVOLUANT NBA:
+3)
+a)3. Écrire les requêtes SQL permettant :
+a) Taille maximum des joueurs des Chicago Bulls :
+SELECT MAX(Height) FROM joueurs_nba WHERE Team = 'Chicago Bulls';
+b) Poids le plus faible des Shooting Guard (SG) :
+SELECT MIN(Weight) FROM joueurs_nba WHERE Position = 'SG';
+
+
+
